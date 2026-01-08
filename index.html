@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Recipe page</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Public+Sans:ital,wght@0,100..900;1,100..900&family=Young+Serif&display=swap");
+
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --stone-100: hsl(30, 54%, 90%);
+        --stone-150: hsl(30, 18%, 87%);
+        --stone-600: hsl(30, 10%, 34%);
+        --stone-900: hsl(24, 5%, 18%);
+        --brown-800: hsl(14, 45%, 36%);
+        --rose-800: hsl(332, 51%, 32%);
+        --rose-50: hsl(330, 100%, 98%);
+        --white: hsl(0, 0%, 100%);
+
+        --font-primary: "Outfit", sans-serif;
+        --font-secondary: "Young Serif", serif;
+      }
+
+      body {
+        background-color: var(--stone-100);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 100px;
+      }
+
+      h1,
+      h2 {
+        font-family: var(--font-secondary);
+        font-weight: 400;
+      }
+
+      h2 {
+        color: var(--brown-800);
+        margin-bottom: 20px;
+      }
+
+      p,
+      li {
+        font-family: var(--font-primary);
+        color: var(--stone-600);
+        font-size: 14px;
+      }
+
+      hr {
+        border: 1px solid var(--stone-150);
+      }
+
+      /* Recipe Card */
+      .recipe-card {
+        background-color: var(--white);
+        border-radius: 20px;
+        width: 596px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 24px;
+        margin-bottom: 56px;
+      }
+
+      .recipe-image {
+        width: 100%;
+        border-radius: 10px;
+      }
+
+      .recipe-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      /* Recipe preparation */
+      .recipe-preparation {
+        background-color: var(--rose-50);
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .preparation-time-title {
+        color: var(--rose-800);
+        margin-bottom: 8px;
+        font-family: var(--font-primary);
+        font-weight: 700;
+        text-align: start;
+      }
+
+      .preparation-times {
+        padding-left: 24px;
+      }
+
+      .preparation-times li {
+        line-height: 2;
+        padding-left: 24px;
+        color: var(--stone-600);
+      }
+
+      .preparation-times li::marker {
+        color: var(--rose-800);
+      }
+
+      .times-bold {
+        font-weight: 700;
+      }
+
+      /* Recipe ingredients */
+      .ingredients-list {
+        padding-left: 20px;
+      }
+
+      .ingredients-list li {
+        line-height: 2;
+        padding-left: 20px;
+      }
+
+      .ingredients-list li::marker {
+        color: var(--brown-800);
+      }
+
+      /* Recipe instructions */
+      .instructions-list {
+        padding-left: 20px;
+      }
+
+      .instructions-list li {
+        line-height: 2;
+        padding-left: 20px;
+      }
+
+      .instructions-list li::marker {
+        color: var(--brown-800);
+        font-weight: 700;
+      }
+
+      .instructions-bold {
+        font-weight: 700;
+      }
+
+      /* Nutrition table */
+      .recipe-nutrition p {
+        margin-bottom: 16px;
+      }
+      .nutritional-table {
+        width: 100%;
+        margin: auto;
+        border-collapse: collapse;
+      }
+
+      .nutritional-rows {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 150px;
+        font-family: "Outfit";
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-size: 14px;
+      }
+
+      .nutritional-rows th {
+        width: 100px;
+        text-align: left;
+        font-weight: 400;
+        color: var(--stone-600);
+      }
+
+      .rows-border {
+        border-bottom: 1px solid var(--stone-150);
+      }
+
+      .nutritional-values {
+        font-family: "Outfit";
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--brown-800);
+      }
+
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+
+      @media (max-width: 624px) {
+        body {
+          padding: 0;
+          background-color: var(--white);
+        }
+
+        .recipe-card {
+          width: 100%;
+          padding: 0;
+        }
+
+        .recipe-image {
+          border-radius: 0;
+        }
+
+        .recipe-container {
+          padding: 24px;
+        }
+
+        .nutritional-rows {
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="recipe-card">
+      <img
+        class="recipe-image"
+        src="./assets/images/image-omelette.jpeg"
+        alt="recipe image"
+      />
+      <div class="recipe-container">
+        <h1 class="recipe-title">Simple Omelette Recipe</h1>
+
+        <p class="recipe-description">
+          An easy and quick dish, perfect for any meal. This classic omelette
+          combines beaten eggs cooked to perfection, optionally filled with your
+          choice of cheese, vegetables, or meats.
+        </p>
+        <section class="recipe-preparation">
+          <h4 class="preparation-time-title">Preparation time</h4>
+          <ul class="preparation-times">
+            <li>
+              <span class="times-bold">Total: </span>Approximately 10 minutes
+            </li>
+            <li><span class="times-bold">Preparation: </span>5 minutes</li>
+            <li><span class="times-bold">Cooking: </span>5 minutes</li>
+          </ul>
+        </section>
+
+        <section class="recipe-ingredients">
+          <h2 class="recipe-ingredients-title">Ingredients</h2>
+          <ul class="ingredients-list">
+            <li>
+              <span class="ingredients-list-spacing">2-3 large eggs</span>
+            </li>
+            <li>
+              <span class="ingredients-list-spacing">Salt, to taste</span>
+            </li>
+            <li>
+              <span class="ingredients-list-spacing">Pepper, to taste</span>
+            </li>
+            <li>
+              <span class="ingredients-list-spacing"
+                >1 tablespoon of butter or oil</span
+              >
+            </li>
+            <li>
+              <span class="ingredients-list-spacing"
+                >Optional fillings: cheese, diced vegetables, cooked meats,
+                herbs</span
+              >
+            </li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section class="recipe-instructions">
+          <h2 class="instructions-title">Instructions</h2>
+          <ol class="instructions-list">
+            <li>
+              <span class="instructions-bold">Beat the eggs: </span>In a bowl,
+              beat the eggs with a pinch of salt and pepper until they are well
+              mixed. You can add a tablespoon of water or milk for a fluffier
+              texture.
+            </li>
+            <li>
+              <span class="instructions-bold">Heat the pan: </span>Place a
+              non-stick frying pan over medium heat and add butter or oil.
+            </li>
+            <li>
+              <span class="instructions-bold">Cook the omelette: </span>Once the
+              butter is melted and bubbling, pour in the eggs. Tilt the pan to
+              ensure the eggs evenly coat the surface.
+            </li>
+            <li>
+              <span class="instructions-bold">Add fillings (optional): </span
+              >When the eggs begin to set at the edges but are still slightly
+              runny in the middle, sprinkle your chosen fillings over one half
+              of the omelette.
+            </li>
+            <li>
+              <span class="instructions-bold">Fold and serve: </span>As the
+              omelette continues to cook, carefully lift one edge and fold it
+              over the fillings. Let it cook for another minute, then slide it
+              onto a plate.
+            </li>
+            <li>
+              <span class="instructions-bold">Enjoy: </span>Serve hot, with
+              additional salt and pepper if needed.
+            </li>
+          </ol>
+        </section>
+
+        <hr />
+
+        <section class="recipe-nutrition">
+          <h2>Nutrition</h2>
+          <p>
+            The table below shows nutritional values per serving without the
+            additional fillings.
+          </p>
+          <table class="nutritional-table">
+            <tr class="nutritional-rows rows-border">
+              <th>Calories</th>
+              <td><span class="nutritional-values">277kcal</span></td>
+              <td></td>
+            </tr>
+            <tr class="nutritional-rows rows-border">
+              <th>Carbs</th>
+              <td><span class="nutritional-values">0g</span></td>
+              <td></td>
+            </tr>
+            <tr class="nutritional-rows rows-border">
+              <th>Protein</th>
+              <td><span class="nutritional-values">20g</span></td>
+              <td></td>
+            </tr>
+            <tr class="nutritional-rows">
+              <th>Fat</th>
+              <td><span class="nutritional-values">22g</span></td>
+              <td></td>
+            </tr>
+          </table>
+        </section>
+      </div>
+    </main>
+
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Martin</a>.
+    </div>
+  </body>
+</html>
